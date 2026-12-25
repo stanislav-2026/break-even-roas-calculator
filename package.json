@@ -1,0 +1,41 @@
+{
+  "name": "break-even-roas-calculator",
+  "version": "1.0.0",
+  "description": "Finds contribution per order, break-even ROAS, the target ROAS for a wanted profit margin and, when ad sales and ad spend are given, the actual ROAS and profit after ads.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Stanislav Pirogov (https://staspirogov.pro/about/)",
+  "homepage": "https://staspirogov.pro/tools/break-even-roas-calculator/",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "roas",
+    "break-even-roas",
+    "ecommerce",
+    "google-shopping",
+    "marketing-calculator"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

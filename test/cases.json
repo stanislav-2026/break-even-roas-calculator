@@ -1,0 +1,177 @@
+{
+  "percentUnit": "percentage points on 0..100 scale for rates, 3 means 3%",
+  "tolerance": {
+    "absolute": 0.000001,
+    "relative": 1e-9
+  },
+  "cases": [
+    {
+      "id": "ROAS-01",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": 33.6,
+          "contribution_margin_pct": 42,
+          "break_even_roas": 2.380952380952381,
+          "target_roas": 3.125,
+          "break_even_cpa": 33.6,
+          "actual_roas": 3,
+          "profit_after_ads": 260
+        }
+      }
+    },
+    {
+      "id": "ROAS-02",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 42,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "target_roas": null,
+          "break_even_roas": 2.380952380952381
+        },
+        "warnings": [
+          "UNREACHABLE_TARGET"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-03",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 65.6,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": 0,
+          "break_even_roas": null,
+          "target_roas": null
+        },
+        "warnings": [
+          "NON_POSITIVE_CONTRIBUTION"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-04",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 70,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": -4.4,
+          "break_even_roas": null,
+          "target_roas": null
+        },
+        "warnings": [
+          "NON_POSITIVE_CONTRIBUTION"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-05",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 0
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "actual_roas": null,
+          "profit_after_ads": 1260
+        },
+        "warnings": [
+          "ZERO_AD_SPEND"
+        ]
+      }
+    },
+    {
+      "id": "ROAS-06",
+      "input": {
+        "currency": "USD",
+        "order_value": 0,
+        "product_cost": 32,
+        "fulfilment": 8,
+        "payment_pct": 3,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000
+      },
+      "expect": {
+        "ok": false,
+        "error": {
+          "code": "OUT_OF_RANGE"
+        }
+      }
+    },
+    {
+      "id": "ROAS-07",
+      "input": {
+        "currency": "USD",
+        "order_value": 80,
+        "product_cost": 28,
+        "fulfilment": 8,
+        "payment_pct": 2.9,
+        "other_variable_pct": 5,
+        "target_profit_pct": 10,
+        "ad_sales": 3000,
+        "ad_spend": 1000,
+        "fixed_payment_fee": 0.3,
+        "other_cost": 2
+      },
+      "expect": {
+        "ok": true,
+        "metrics": {
+          "contribution": 35.38,
+          "break_even_roas": 2.261164499717354,
+          "target_roas": 2.921840759678598
+        }
+      }
+    }
+  ]
+}
